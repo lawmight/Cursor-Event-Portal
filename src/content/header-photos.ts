@@ -3,7 +3,7 @@ import { HeaderPhoto } from '@/lib/landing-types';
 export const headerPhotos: HeaderPhoto[] = [
   {
     src: '/event-venue-wide.jpg',
-    alt: 'Cursor Hackathon UCalgary venue',
+    alt: 'Cursor community hackathon venue',
     row: 1,
     col: 1,
     rowSpan: 2,
@@ -34,7 +34,7 @@ export const headerPhotos: HeaderPhoto[] = [
   },
   {
     src: '/feb-meetup-vr.jpg',
-    alt: 'VR demo at Cursor Calgary meetup',
+    alt: 'VR demo at Cursor community meetup',
     row: 3,
     col: 1,
     rowSpan: 2,
@@ -42,7 +42,7 @@ export const headerPhotos: HeaderPhoto[] = [
   },
   {
     src: '/event-crowd.jpg',
-    alt: 'Crowd at Cursor Hackathon UCalgary',
+    alt: 'Crowd at Cursor community hackathon',
     row: 3,
     col: 2,
     rowSpan: 2,
@@ -51,7 +51,7 @@ export const headerPhotos: HeaderPhoto[] = [
   },
   {
     src: '/coworking-venue.jpg',
-    alt: 'Cursor Coworking Calgary',
+    alt: 'Cursor community coworking session',
     row: 3,
     col: 4,
     rowSpan: 2,

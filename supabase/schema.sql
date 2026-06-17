@@ -353,17 +353,17 @@ CREATE POLICY "Slides can be inserted by service role" ON slides FOR INSERT WITH
 CREATE POLICY "Slides can be updated by service role" ON slides FOR UPDATE USING (true);
 CREATE POLICY "Slides can be deleted by service role" ON slides FOR DELETE USING (true);
 
--- Insert sample event
-INSERT INTO events (slug, code, name, venue, address, capacity, start_time, end_time, status)
-VALUES (
-  'calgary-jan-2026',
-  '530',
-  'Calgary Cursor Meetup - January 2026',
-  'TBD',
-  'Calgary, AB',
-  65,
-  '2026-01-29 00:30:00+00',
-  '2026-01-29 03:30:00+00',
-  'published'
-) ON CONFLICT (slug) DO NOTHING;
+-- Optional sample event (uncomment and customize for your community):
+-- INSERT INTO events (slug, code, name, venue, address, capacity, start_time, end_time, status)
+-- VALUES (
+--   'sample-meetup-2026',
+--   'DEMO',
+--   'Cursor Community Meetup',
+--   'TBD',
+--   'Address TBA',
+--   65,
+--   '2026-06-01 18:00:00+00',
+--   '2026-06-01 22:00:00+00',
+--   'published'
+-- ) ON CONFLICT (slug) DO NOTHING;
 

@@ -10,6 +10,7 @@ import {
   ChevronRight,
   AlertCircle,
 } from "lucide-react";
+import { communityPortalName } from "@/content/site.config";
 
 interface Attendee {
   id: string;
@@ -267,7 +268,7 @@ export function AttendeeCheckinForm({
         <div className="space-y-8">
           <div className="text-center space-y-2">
             <p className="text-[10px] uppercase tracking-[0.3em] text-gray-600 font-bold">
-              Cursor Calgary Portal
+              {communityPortalName()}
             </p>
             <p className="text-gray-500 text-sm font-light">
               Enter your registered email to access the portal

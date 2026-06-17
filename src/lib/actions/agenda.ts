@@ -227,7 +227,7 @@ export async function importAgendaFromEvent(
   return { success: true, count: inserts.length };
 }
 
-// Standard Calgary Cursor Meetup agenda template (times are in the event's timezone)
+// Standard Cursor meetup agenda template (times are in the event's timezone)
 const MEETUP_TEMPLATE: Array<{
   title: string;
   description: string;

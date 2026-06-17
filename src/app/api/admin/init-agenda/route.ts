@@ -3,8 +3,8 @@ import { createServiceClient } from "@/lib/supabase/server";
 
 // Agenda templates keyed by venue ID
 const AGENDA_TEMPLATES: Record<string, { title: string; description?: string; speaker?: string; image_url?: string; start_time: string; end_time: string; sort_order: number }[]> = {
-  // Platform Calgary - January 28, 2026 @ 5:30 PM MST (UTC-7)
-  "platform-calgary": [
+  // Standard meetup template
+  "platform-standard": [
     {
       title: "Arrivals and Mingle",
       description: "Welcome! Connect with fellow developers and grab a spot. Collaboration pods available throughout the venue.",
@@ -58,8 +58,8 @@ const AGENDA_TEMPLATES: Record<string, { title: string; description?: string; sp
     },
   ],
 
-  // House 831 - March 25, 2026 @ 5:30 PM MDT (UTC-6)
-  "calgary-march-2026": [
+  // Meetup with Cursor egg hunt
+  "meetup-with-eggs": [
     {
       title: "Arrival & Mingle",
       description:
@@ -167,7 +167,7 @@ export async function POST(request: NextRequest) {
     const {
       eventSlug,
       adminCode,
-      template = "platform-calgary",
+      template = "platform-standard",
       force = false,
     } = body as {
       eventSlug?: string;

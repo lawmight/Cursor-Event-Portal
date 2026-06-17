@@ -13,6 +13,7 @@ import type { EggRow } from "@/lib/actions/easter-eggs";
 import { cn } from "@/lib/utils";
 import { Gift, ChevronDown, ChevronUp, Trash2, UserX, Check, Pencil } from "lucide-react";
 import type { CursorCredit } from "@/types";
+import { isEasterEggEventSlug } from "@/content/site.config";
 
 interface CreditsAdminTabProps {
   eventId: string;
@@ -21,8 +22,6 @@ interface CreditsAdminTabProps {
   initialCredits: CursorCredit[];
   creditAmount: number;
 }
-
-const EASTER_EVENT_SLUG = "calgary-march-2026";
 
 function statusLabel(c: CursorCredit) {
   if (c.redeemed_at) return "Redeemed";
@@ -56,7 +55,7 @@ export function CreditsAdminTab({
   const [eggEditing, setEggEditing] = useState<string | null>(null);
   const [eggSaving, setEggSaving] = useState<string | null>(null);
   const [eggSaveMsg, setEggSaveMsg] = useState<Record<string, string>>({});
-  const isEasterEvent = eventSlug === EASTER_EVENT_SLUG;
+  const isEasterEvent = isEasterEggEventSlug(eventSlug);
 
   useEffect(() => {
     let cancelled = false;

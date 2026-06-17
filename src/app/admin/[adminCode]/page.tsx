@@ -30,8 +30,7 @@ export default async function AdminDashboard({ params }: AdminDashboardProps) {
   const { adminCode } = await params;
   const event = await getEventForAdmin(adminCode);
   const eventSlug = event.slug;
-  const isSaitHackathon =
-    event.is_hackathon && event.slug === "calgary-hackathon-sait-may-2026";
+  const isSaitHackathon = event.is_hackathon;
 
   const supabase = await createClient();
 

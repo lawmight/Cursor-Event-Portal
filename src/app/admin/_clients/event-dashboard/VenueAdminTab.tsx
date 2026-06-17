@@ -9,6 +9,7 @@ import { updateVenue } from "@/lib/actions/event-dashboard";
 import { setEventStatus } from "@/lib/actions/settings";
 import type { EventStatus } from "@/types";
 import type { Event, Venue } from "@/types";
+import { siteConfig } from "@/content/site.config";
 import { readFileToBlob } from "@/lib/utils/read-file";
 
 type EventOption = {
@@ -275,7 +276,7 @@ export function VenueAdminTab({
               value={eventAddress}
               onChange={(e) => setEventAddress(e.target.value)}
               className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder:text-gray-700 focus:outline-none focus:border-white/20 transition-all"
-              placeholder="e.g., 831 17 Ave SW, Calgary"
+              placeholder={siteConfig.venueAddressPlaceholder}
             />
           </div>
         </div>

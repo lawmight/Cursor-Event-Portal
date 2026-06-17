@@ -7,15 +7,15 @@ import { Copy, Check, ExternalLink, Lock, ChevronDown, ChevronUp } from "lucide-
 import { markCreditRedeemed } from "@/lib/actions/cursor-credits";
 import type { CursorCredit } from "@/types";
 import { cn } from "@/lib/utils";
+import { isEasterEggEventSlug } from "@/content/site.config";
 
 const QRCodeSVG = dynamic(() => import("qrcode.react").then((m) => m.QRCodeSVG), { ssr: false });
 
 const REDEMPTION_URL = (code: string) => `https://cursor.com/referral?code=${code}`;
-const EASTER_EVENT_SLUG = "calgary-march-2026";
 const TOTAL_EGGS = 3;
 
 function isEasterCredit(credit: CursorCredit, eventSlug: string) {
-  return eventSlug === EASTER_EVENT_SLUG && credit.amount_usd === 50;
+  return isEasterEggEventSlug(eventSlug) && credit.amount_usd === 50;
 }
 
 // ── Egg tally ──────────────────────────────────────────────────────────────────
@@ -356,7 +356,7 @@ export function AttendeeCreditsView({ credits, userId, eventSlug, eventId, credi
   const easterCredits = credits.filter((c) => isEasterCredit(c, eventSlug));
   const sponsorCredits = credits.filter((c) => !isEasterCredit(c, eventSlug));
   const sponsorCredit = sponsorCredits[0] ?? null;
-  const isEasterEvent = eventSlug === EASTER_EVENT_SLUG;
+  const isEasterEvent = isEasterEggEventSlug(eventSlug);
 
   return (
     <div className="space-y-6">

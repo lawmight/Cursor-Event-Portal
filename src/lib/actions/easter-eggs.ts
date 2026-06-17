@@ -4,8 +4,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/actions/registration";
 import { requireEventAdmin } from "@/lib/auth/admin-action";
 import { getEventBySlug } from "@/lib/supabase/queries";
-
-const EASTER_EVENT_SLUG = "calgary-march-2026";
+import { isEasterEggEventSlug } from "@/content/site.config";
 
 async function isEasterEventId(
   supabase: Awaited<ReturnType<typeof createServiceClient>>,
@@ -17,7 +16,7 @@ async function isEasterEventId(
     .eq("id", eventId)
     .maybeSingle();
 
-  return data?.slug === EASTER_EVENT_SLUG;
+  return isEasterEggEventSlug(data?.slug);
 }
 
 export interface EggRow {
@@ -80,7 +79,7 @@ export async function claimEasterEgg(
   eggId: string,
   eventSlug: string
 ): Promise<{ success: boolean; message: string }> {
-  if (eventSlug !== EASTER_EVENT_SLUG) {
+  if (!isEasterEggEventSlug(eventSlug)) {
     return { success: false, message: "Cursor eggs are not available for this event." };
   }
 
@@ -200,7 +199,7 @@ export async function resetEasterEggs(
 }
 
 export async function getMyClaimedEggs(eventSlug: string): Promise<string[]> {
-  if (eventSlug !== EASTER_EVENT_SLUG) return [];
+  if (!isEasterEggEventSlug(eventSlug)) return [];
 
   const session = await getSession();
   if (!session) return [];

@@ -34,21 +34,21 @@ import type {
 
 export const MOCK_EVENT: Event = {
   id: "evt-001",
-  slug: "calgary-feb-2026",
-  code: "CPY26",
-  name: "Cursor Popup Calgary — February 2026",
-  venue: "Platform Calgary",
-  address: "255 5 Ave SW, Calgary, AB T2P 3G6",
+  slug: "sample-meetup-2026",
+  code: "DEMO26",
+  name: "Cursor Community Meetup — Sample",
+  venue: "Community Hub",
+  address: "123 Main Street",
   capacity: 80,
-  start_time: "2026-02-18T18:00:00-07:00",
-  end_time: "2026-02-18T22:00:00-07:00",
+  start_time: "2026-06-01T18:00:00Z",
+  end_time: "2026-06-01T22:00:00Z",
   status: "active",
   seat_lockout_active: false,
   smart_seating_active: false,
   seating_enabled: true,
   survey_popup_visible: false,
-  timezone: "America/Edmonton",
-  admin_code: "feb2026",
+  timezone: "UTC",
+  admin_code: "MOCK-ADMIN",
   data_retention_days: 90,
   venue_image_url: null,
   timer_label: "Hacking ends in",
@@ -463,7 +463,7 @@ export const MOCK_INTAKES: AttendeeIntake[] = MOCK_USERS.slice(0, 5).map((user, 
   linkedin: user.linkedin || null,
   github: null,
   website: null,
-  intent: "Build something cool and meet other builders in Calgary.",
+  intent: "Build something cool and meet other builders in the community.",
   followup_consent: true,
   cursor_experience: user.cursor_experience || null,
   skipped: false,
@@ -602,25 +602,21 @@ export const MOCK_THEME_SELECTION: EventThemeSelection = {
 // ─── Planned Events ───────────────────────────────────────────────────────────
 
 export const MOCK_PLANNED_EVENTS: PlannedEvent[] = [
-  { id: "pev-001", title: "Cursor Popup Calgary", event_date: "2026-02-18", end_date: null, start_time: "18:00", end_time: "22:00", venue: "Platform Calgary", address: "255 5 Ave SW", notes: "Feb edition — 80 cap", confirmed: true, city: "Calgary", linked_event_id: MOCK_EVENT.id, linked_event: { id: MOCK_EVENT.id, slug: MOCK_EVENT.slug, admin_code: MOCK_EVENT.admin_code, status: MOCK_EVENT.status }, created_at: "2026-01-10T00:00:00Z", updated_at: "2026-01-10T00:00:00Z" },
-  { id: "pev-002", title: "Cursor Popup Calgary", event_date: "2026-03-18", end_date: null, start_time: "18:00", end_time: "22:00", venue: "Platform Calgary", address: "255 5 Ave SW", notes: "March edition", confirmed: true, city: "Calgary", linked_event_id: null, linked_event: null, created_at: "2026-01-10T00:00:00Z", updated_at: "2026-01-10T00:00:00Z" },
-  { id: "pev-003", title: "Cursor Popup Vancouver", event_date: "2026-03-25", end_date: null, start_time: "18:30", end_time: "22:00", venue: "TBC", address: null, notes: "Scouting venue", confirmed: false, city: "Vancouver", linked_event_id: null, linked_event: null, created_at: "2026-01-15T00:00:00Z", updated_at: "2026-01-15T00:00:00Z" },
-  { id: "pev-004", title: "Cursor Popup Calgary", event_date: "2026-04-15", end_date: null, start_time: "18:00", end_time: "22:00", venue: "Platform Calgary", address: "255 5 Ave SW", notes: "April edition", confirmed: false, city: "Calgary", linked_event_id: null, linked_event: null, created_at: "2026-01-15T00:00:00Z", updated_at: "2026-01-15T00:00:00Z" },
+  { id: "pev-001", title: "Cursor Community Meetup", event_date: "2026-06-01", end_date: null, start_time: "18:00", end_time: "22:00", venue: "Community Hub", address: "123 Main Street", notes: "Sample edition — 80 cap", confirmed: true, city: "Demo", linked_event_id: MOCK_EVENT.id, linked_event: { id: MOCK_EVENT.id, slug: MOCK_EVENT.slug, admin_code: MOCK_EVENT.admin_code, status: MOCK_EVENT.status }, created_at: "2026-01-10T00:00:00Z", updated_at: "2026-01-10T00:00:00Z" },
+  { id: "pev-002", title: "Cursor Community Meetup", event_date: "2026-07-15", end_date: null, start_time: "18:00", end_time: "22:00", venue: "Community Hub", address: "123 Main Street", notes: "July edition", confirmed: true, city: "Demo", linked_event_id: null, linked_event: null, created_at: "2026-01-10T00:00:00Z", updated_at: "2026-01-10T00:00:00Z" },
+  { id: "pev-004", title: "Cursor Community Meetup", event_date: "2026-08-20", end_date: null, start_time: "18:00", end_time: "22:00", venue: "Community Hub", address: "123 Main Street", notes: "August edition", confirmed: false, city: "Demo", linked_event_id: null, linked_event: null, created_at: "2026-01-15T00:00:00Z", updated_at: "2026-01-15T00:00:00Z" },
 ];
 
 // ─── Venues ───────────────────────────────────────────────────────────────────
 
 export const MOCK_VENUES: Venue[] = [
-  { id: "ven-001", name: "Platform Calgary", address: "255 5 Ave SW, Calgary, AB", city: "Calgary", image_url: null, sort_order: 1, created_at: "2026-01-01T00:00:00Z" },
-  { id: "ven-002", name: "Startup Edmonton", address: "10180 101 St NW, Edmonton, AB", city: "Edmonton", image_url: null, sort_order: 2, created_at: "2026-01-01T00:00:00Z" },
+  { id: "ven-001", name: "Community Hub", address: "123 Main Street", city: "Demo", image_url: null, sort_order: 1, created_at: "2026-01-01T00:00:00Z" },
 ];
 
 // ─── Calendar Cities ──────────────────────────────────────────────────────────
 
 export const MOCK_CITIES: EventCalendarCity[] = [
-  { id: "cit-001", name: "Calgary", sort_order: 1, created_at: "2026-01-01T00:00:00Z" },
-  { id: "cit-002", name: "Edmonton", sort_order: 2, created_at: "2026-01-01T00:00:00Z" },
-  { id: "cit-003", name: "Vancouver", sort_order: 3, created_at: "2026-01-01T00:00:00Z" },
+  { id: "cit-001", name: "Demo", sort_order: 1, created_at: "2026-01-01T00:00:00Z" },
 ];
 
 // ─── Exchange Posts ───────────────────────────────────────────────────────────

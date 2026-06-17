@@ -2,16 +2,22 @@ import type { Metadata, Viewport } from "next";
 import { Toaster } from "react-hot-toast";
 import { ChunkLoadErrorHandler } from "@/components/ChunkLoadErrorHandler";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import {
+  communityDescription,
+  communityDisplayName,
+  communityFullTitle,
+  siteConfig,
+} from "@/content/site.config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cursor Calgary — Community Meetups",
-  description: "Calgary's Cursor community. Join us for hands-on AI-powered development meetups, workshops, and demos.",
+  title: communityFullTitle(),
+  description: communityDescription(),
   openGraph: {
-    title: "Cursor Calgary",
-    description: "Calgary's Cursor community. Join us for hands-on AI-powered development meetups.",
-    url: "https://cursorcalgary.com",
-    siteName: "Cursor Calgary",
+    title: communityDisplayName(),
+    description: communityDescription(),
+    url: siteConfig.siteUrl,
+    siteName: communityDisplayName(),
     type: "website",
   },
 };

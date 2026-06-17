@@ -1,6 +1,6 @@
 -- SQL script to allow-list admin/judge users for Cursor Popup portal.
 -- Run this in the Supabase SQL Editor after creating the matching Auth users.
--- Shared temporary password for Auth users: CursorCalgary2026
+-- Shared temporary password for Auth users: CursorPortal2026
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
@@ -46,7 +46,7 @@ ON CONFLICT (email) DO UPDATE SET
 -- mark emails confirmed so password login works immediately.
 UPDATE auth.users AS auth_user
 SET
-  encrypted_password = crypt('CursorCalgary2026', gen_salt('bf')),
+  encrypted_password = crypt('CursorPortal2026', gen_salt('bf')),
   email_confirmed_at = COALESCE(auth_user.email_confirmed_at, NOW()),
   updated_at = NOW()
 FROM tmp_admin_credentials AS admin_user

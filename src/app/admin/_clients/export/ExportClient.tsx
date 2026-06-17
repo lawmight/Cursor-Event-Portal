@@ -13,7 +13,7 @@ import {
   getAllEventsSurveyResponses,
 } from "@/lib/actions/export";
 
-const DOWNLOAD_PASSWORD = "CursorCalgary2026";
+const DOWNLOAD_PASSWORD = "CursorPortal2026";
 
 interface ExportClientProps {
   event: Event;

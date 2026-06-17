@@ -89,7 +89,7 @@ function monthLabel(key: string) {
 
 export function CalendarAdminTab({ initialEvents, initialCities, initialVenues, adminCode }: CalendarAdminTabProps) {
   const [cities, setCities] = useState<EventCalendarCity[]>(initialCities);
-  const [activeCity, setActiveCity] = useState<string>(initialCities[0]?.name ?? "Calgary");
+  const [activeCity, setActiveCity] = useState<string>(initialCities[0]?.name ?? "");
   const [events, setEvents] = useState<PlannedEvent[]>(initialEvents);
   const [venues, setVenues] = useState<Venue[]>(initialVenues);
 
@@ -837,7 +837,7 @@ function EventForm({
           >
             <option value="" className="bg-black text-gray-500">— select venue —</option>
             {venues.map((v) => (
-              <option key={v.id} value={v.id} className="bg-black">{v.name}{v.city !== "Calgary" ? ` · ${v.city}` : ""}</option>
+              <option key={v.id} value={v.id} className="bg-black">{v.name}{v.city ? ` · ${v.city}` : ""}</option>
             ))}
             <option value="__new__" className="bg-black text-gray-400">+ Add new venue…</option>
           </select>

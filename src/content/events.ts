@@ -1,56 +1,7 @@
 import { CursorEvent } from '@/lib/landing-types';
 
-export const events: CursorEvent[] = [
-  {
-    id: 'calgary-june-2026',
-    title: 'Cursor Calgary Meetup - June',
-    date: '2026-06-24',
-    displayDate: 'June 24, 2026 - 5:30-8:30 PM MDT',
-    description: 'Hosted at ZayZoon. Bring your laptop for speakers, a hands-on build session, demos, and networking.',
-    location: 'ZayZoon, Calgary, Canada',
-    lumaUrl: 'https://luma.com/cursor-t2wq',
-    portalPath: '/calgary-june-2026',
-    status: 'upcoming',
-  },
-  {
-    id: 'calgary-hackathon-sait-may-2026',
-    title: 'Cursor Calgary Hackathon - SAIT',
-    date: '2026-05-23',
-    displayDate: 'May 23–24, 2026 · 9:00 AM–3:30 PM',
-    location: 'Calgary, Canada',
-    lumaUrl: 'https://luma.com/e4l2gbj2',
-    status: 'past',
-  },
-  {
-    id: 'calgary-may-2026',
-    title: 'Cursor Calgary Meetup - May',
-    date: '2026-05-27',
-    displayDate: 'May 27, 2026 - 5:30-8:30 PM MDT',
-    location: 'Calgary, Canada',
-    lumaUrl: 'https://luma.com/kjchw3e3',
-    status: 'upcoming',
-  },
-  {
-    id: 'calgary-apr-2026',
-    title: 'Cursor Meetup — April',
-    date: '2026-04-29',
-    displayDate: 'April 29, 2026',
-    location: 'Calgary, Canada',
-    lumaUrl: 'https://lu.ma/onlcm9o9',
-    status: 'past',
-  },
-  {
-    id: 'calgary-feb-2026',
-    title: 'Cursor Calgary Meetup',
-    date: '2026-02-25',
-    displayDate: 'February 25, 2026',
-    attendees: 40,
-    location: 'Calgary, Canada',
-    thumbnail: '/feb-meetup-group.jpg',
-    galleryImages: ['/feb-meetup-vr.jpg', '/feb-meetup-coding.jpg'],
-    status: 'past',
-  },
-];
+/** Landing-page event cards — populate when you create events for your community. */
+export const events: CursorEvent[] = [];
 
 export const upcomingEvents = events.filter((e) => e.status === 'upcoming');
 export const pastEvents = events.filter((e) => e.status === 'past');

@@ -2983,7 +2983,7 @@ const SAIT_PERSON_PROFILE_OVERRIDES: Record<string, Partial<Mentor>> = {
   "Jia Ming Huang": {
     title: "Founder, Entrepreneur in Residence & Cursor Ambassador",
     company: "Antler / Cursor",
-    bio: "Founder, Entrepreneur in Residence at Antler, Cursor Ambassador for Calgary and Toronto, and host at Cappis. Jia brings startup, product, community, and data science perspective from building ventures and organizing large builder events.",
+    bio: "Founder, Entrepreneur in Residence at Antler, Cursor Ambassador, and host at Cappis. Jia brings startup, product, community, and data science perspective from building ventures and organizing large builder events.",
     photo_url: "/avatars/hackathon/sait-may-2026/jia-ming-huang.jpg",
     is_mentor: true,
     is_judge: true,
@@ -3086,8 +3086,8 @@ const SAIT_PERSON_PROFILE_OVERRIDES: Record<string, Partial<Mentor>> = {
   },
   "Fatema Chowdhury": {
     title: "President, HerAI & Full Stack Developer Intern",
-    company: "University of Calgary / AltaGas / HerAI",
-    bio: "Fatema is the current President of HerAI and a Computer Science student at University of Calgary with experience across both data and software development roles. She previously completed a data-focused internship at TC Energy and is currently working as a Full Stack Developer intern at AltaGas. Outside of tech, Fatema enjoys reading and baking, and is passionate about supporting students exploring technology, AI, and software development.",
+    company: "AltaGas / HerAI",
+    bio: "Fatema is the current President of HerAI and a Computer Science student with experience across both data and software development roles. She previously completed a data-focused internship at TC Energy and is currently working as a Full Stack Developer intern at AltaGas. Outside of tech, Fatema enjoys reading and baking, and is passionate about supporting students exploring technology, AI, and software development.",
     photo_url: "/avatars/hackathon/sait-may-2026/fatema-chowdhury.png",
     is_mentor: true,
     is_judge: false,
@@ -3095,8 +3095,8 @@ const SAIT_PERSON_PROFILE_OVERRIDES: Record<string, Partial<Mentor>> = {
   "Fatema C (HerAI)": {
     name: "Fatema Chowdhury",
     title: "President, HerAI & Full Stack Developer Intern",
-    company: "University of Calgary / AltaGas / HerAI",
-    bio: "Fatema is the current President of HerAI and a Computer Science student at University of Calgary with experience across both data and software development roles. She previously completed a data-focused internship at TC Energy and is currently working as a Full Stack Developer intern at AltaGas. Outside of tech, Fatema enjoys reading and baking, and is passionate about supporting students exploring technology, AI, and software development.",
+    company: "AltaGas / HerAI",
+    bio: "Fatema is the current President of HerAI and a Computer Science student with experience across both data and software development roles. She previously completed a data-focused internship at TC Energy and is currently working as a Full Stack Developer intern at AltaGas. Outside of tech, Fatema enjoys reading and baking, and is passionate about supporting students exploring technology, AI, and software development.",
     photo_url: "/avatars/hackathon/sait-may-2026/fatema-chowdhury.png",
     is_mentor: true,
     is_judge: false,
