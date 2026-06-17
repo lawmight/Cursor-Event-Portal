@@ -22,7 +22,9 @@
 Single Next.js 16 (App Router) web service — no separate backend, workers, or databases to run locally. Supabase is an external hosted service; there is no local DB to start.
 
 ### Running in mock mode (no Supabase credentials)
-Set `NEXT_PUBLIC_USE_MOCK_DATA=true` in `.env.local` to swap the real Supabase query layer for an in-memory mock (`src/lib/mock/queries.ts` via webpack alias in `next.config.mjs`). This returns sample data for all pages without any external service. The mock event slug is `shanghai-march-2026`.
+Set `NEXT_PUBLIC_USE_MOCK_DATA=true` in `.env.local` to swap the real Supabase query layer for an in-memory mock (`src/lib/mock/queries.ts`, aliased in `next.config.mjs` under `turbopack.resolveAlias`). This returns sample data for all pages without any external service. The mock event slug is `shanghai-march-2026`; the attendee portal auto-authenticates as `MOCK_USERS[0]` (Alex Chen) so attendee pages like `/shanghai-march-2026/agenda` and `/competitions` render without a real check-in.
+
+Mock mode only swaps the **read** layer. Most write paths (server actions and `/api/*` routes) call `createServiceClient()` (`src/lib/supabase/server.ts`), which **throws** without `SUPABASE_SERVICE_ROLE_KEY`, so interactive writes (attendee check-in via `/api/checkin`, Q&A posting, voting, etc.) do not work in mock mode. A handful of actions are mock-aware and do mutate the in-memory store (e.g. `updateEntry`/`deleteEntry`/`removeEntryMedia` in `src/lib/actions/competitions.ts`), so editing your own competition entry on `/competitions` is a working end-to-end write demo in mock mode. In-memory mutations reset when the dev server restarts. Some client components (e.g. `SurveyPopupAlert`) call the Supabase browser client directly and log harmless `Failed to fetch` errors in mock mode.
 
 ### Dev commands (see `package.json`)
 - `npm run dev` — starts the Next.js dev server on port 3000.
