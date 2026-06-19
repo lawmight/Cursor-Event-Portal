@@ -1,9 +1,9 @@
 import { FeaturedResource } from '@/lib/landing-types';
 
 export const featuredResource: FeaturedResource = {
-  title: 'Build with Cursor',
+  title: 'Build with Cursor in Paradise',
   description:
-    'Join our hands-on community events where we explore AI-powered development with Cursor. From beginners to pros — everyone builds.',
+    'Join Tahiti\'s first Cursor community meetup — hands-on AI-powered development, real workflows, and networking with builders across French Polynesia.',
   href: '#upcoming',
-  ctaLabel: 'See upcoming events',
+  ctaLabel: 'See the Tahiti event',
 };

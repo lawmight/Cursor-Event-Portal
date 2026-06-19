@@ -1,18 +1,18 @@
 export const siteConfig = {
   communityName: "Cursor",
-  communityNameLocal: "",
-  city: "",
-  country: "",
+  communityNameLocal: "Tahiti",
+  city: "Papeete",
+  country: "French Polynesia",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   brandImagePath: "/cursor-cube.svg",
-  lumaUrl: "https://lu.ma/cursor",
+  lumaUrl: "https://lu.ma/cursor", // TODO: replace with your Tahiti Luma event URL
   cursorCommunityUrl: "https://cursor.com/community",
   defaultLocale: "en",
   locales: ["en"],
-  footerTagline: "Built with Cursor",
-  defaultTimezone: "UTC",
-  venueAddressPlaceholder: "e.g., 123 Main Street",
-  defaultActiveEventSlug: null as string | null,
+  footerTagline: "Built with Cursor in Tahiti",
+  defaultTimezone: "Pacific/Tahiti",
+  venueAddressPlaceholder: "e.g., Papeete, French Polynesia",
+  defaultActiveEventSlug: "tahiti-meetup-2026",
   easterEggEventSlug: null as string | null,
 } as const;
 

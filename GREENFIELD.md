@@ -11,9 +11,11 @@ Persistent starting point for new community portal deployments. Based on upstrea
 
 ## Mock mode
 
-- Event slug: `sample-meetup-2026`
+- Event slug: `tahiti-meetup-2026`
 - Admin code: `MOCK-ADMIN`
 - Admin URL: `/admin/MOCK-ADMIN`
+
+See [`docs/TAHITI_EVENT_PLAN.md`](./docs/TAHITI_EVENT_PLAN.md) for the full Tahiti event setup checklist.
 
 ## Branch relationship
 
