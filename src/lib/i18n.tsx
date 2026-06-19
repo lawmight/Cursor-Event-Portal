@@ -31,13 +31,15 @@ export const I18nProvider: React.FC<I18nProviderProps> = ({ children }) => {
 
   useEffect(() => {
     const savedLocale = localStorage.getItem('locale');
-    if (savedLocale && siteConfig.locales.includes(savedLocale)) {
+    const supportedLocales: readonly string[] = siteConfig.locales;
+    if (savedLocale && supportedLocales.includes(savedLocale)) {
       setLocaleState(savedLocale);
     }
   }, []);
 
   const setLocale = (nextLocale: string) => {
-    if (!siteConfig.locales.includes(nextLocale)) {
+    const supportedLocales: readonly string[] = siteConfig.locales;
+    if (!supportedLocales.includes(nextLocale)) {
       return;
     }
     setLocaleState(nextLocale);

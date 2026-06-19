@@ -96,6 +96,14 @@ const UpcomingEvents: React.FC = () => {
                   {isPast ? t('home.viewOnLuma') : t('home.register')}
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
+              ) : event.portalPath ? (
+                <a
+                  href={event.portalPath}
+                  className="inline-flex items-center gap-2 bg-cursor-text text-cursor-bg rounded-md px-5 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity"
+                >
+                  {t('nav.eventPortal')}
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               ) : null}
             </motion.div>
           );
