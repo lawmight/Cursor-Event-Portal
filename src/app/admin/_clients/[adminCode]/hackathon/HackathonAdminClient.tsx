@@ -70,6 +70,8 @@ interface Props {
   initialChannelId: string;
   chatMembers: ChatMember[];
   adminUserId: string | null;
+  judgeUserId: string | null;
+  isGuestJudge: boolean;
   judgingCompetitions: CompetitionJudgingCompetition[];
   initialAiAnalyses: Record<string, HackathonAIAnalysis[]>;
   initialOpenPool: OpenPoolMember[];
@@ -82,6 +84,9 @@ interface Props {
 }
 
 type Tab = "settings" | "teams" | "scoring" | "leaderboard" | "judging" | "chat" | "people";
+
+// People tab is hidden for now (not needed for June). Flip to true to restore it.
+const SHOW_PEOPLE_TAB = false;
 type SimonTodoItem = { id: string; text: string };
 type SimonTodoTarget = string | number;
 type SimonTodoConsoleApi = {
@@ -262,6 +267,7 @@ function buildRepoSubmissionMasterFile(backups: HackathonRepoSubmissionBackup[])
 export function HackathonAdminClient({
   event, adminCode, activeTab: initialTab, initialSettings, initialTeams, initialScores,
   chatChannels, initialMessages, initialChannelId, chatMembers, adminUserId,
+  judgeUserId, isGuestJudge,
   judgingCompetitions, initialAiAnalyses, initialOpenPool, initialRepoSubmissionBackups, initialAudienceVote,
   initialAudienceVoteWinner, initialPublishedAudienceWinner, initialPeople, initialSlots,
 }: Props) {
@@ -721,7 +727,9 @@ export function HackathonAdminClient({
     { id: "scoring", label: `AI Screen (${submittedTeams.length}/${teams.length})`, icon: <Cpu className="w-4 h-4" /> },
     { id: "leaderboard", label: "Leaderboard", icon: <Trophy className="w-4 h-4" /> },
     { id: "judging", label: "Final Round", icon: <Award className="w-4 h-4" /> },
-    { id: "people", label: `People (${initialPeople.length})`, icon: <UserRound className="w-4 h-4" /> },
+    ...(SHOW_PEOPLE_TAB
+      ? [{ id: "people" as Tab, label: `People (${initialPeople.length})`, icon: <UserRound className="w-4 h-4" /> }]
+      : []),
     { id: "chat", label: "Chat", icon: <MessageSquare className="w-4 h-4" /> },
   ];
 
@@ -1604,6 +1612,9 @@ export function HackathonAdminClient({
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <h3 className="text-lg font-bold tracking-tight text-white truncate">{team.name}</h3>
+                        {team.project?.name && (
+                          <p className="text-[13px] font-medium text-gray-200 truncate mt-0.5">{team.project.name}</p>
+                        )}
                         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 mt-1 truncate">
                           {team.members.map((m) => m.user?.name).join(" · ")}
                         </p>
@@ -1835,7 +1846,7 @@ export function HackathonAdminClient({
                 <div>
                   <div className="flex items-center gap-3 mb-1">
                     <Star className="w-4 h-4 text-yellow-400" />
-                    <p className="text-[13px] font-bold text-white">Audience Favourite Vote · $250 Prize</p>
+                    <p className="text-[13px] font-bold text-white">Audience Favourite Vote</p>
                   </div>
                   <p className="text-[11px] text-gray-500">
                     Select up to 8 teams manually, or leave all unchecked to include every submitted team.
@@ -2038,7 +2049,8 @@ export function HackathonAdminClient({
           <HackathonJudgingAdminPanel
             adminCode={adminCode}
             eventSlug={event.slug}
-            adminUserId={adminUserId}
+            adminUserId={judgeUserId}
+            isGuestJudge={isGuestJudge}
             competitions={judgingCompetitions}
             settings={settings}
             teams={teams}
@@ -2107,7 +2119,7 @@ export function HackathonAdminClient({
           </div>
         )}
 
-        {tab === "people" && (
+        {SHOW_PEOPLE_TAB && tab === "people" && (
           <div className="animate-slide-up">
             <HackathonPeopleAdminPanel
               event={event}
@@ -2117,6 +2129,7 @@ export function HackathonAdminClient({
             />
           </div>
         )}
+
       </main>
     </div>
   );
