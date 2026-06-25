@@ -213,7 +213,6 @@ export function EventDashboardClient({
               event={event}
               eventSlug={eventSlug}
               adminCode={adminCode}
-              venues={venues}
               allEvents={allEvents}
               activeSlug={activeSlug}
             />
@@ -265,7 +264,7 @@ export function EventDashboardClient({
               eventSlug={eventSlug}
               adminCode={adminCode}
               initialCredits={cursorCredits}
-              creditAmount={event.is_hackathon ? 50 : 20}
+              creditAmount={20}
             />
           )}
         </div>

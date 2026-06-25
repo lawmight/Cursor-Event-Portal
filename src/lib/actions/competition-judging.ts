@@ -1,8 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { createServiceClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/actions/registration";
+import { HACKATHON_JUDGE_COOKIE } from "@/lib/judging/constants";
+import { resolveTokenJudgeId } from "@/lib/judging/token-judge";
 import { HACKATHON_SCORE_CATEGORIES } from "@/lib/hackathon-rubric";
 import type {
   CompetitionEntry,
@@ -22,6 +25,23 @@ const DEFAULT_JUDGING_CRITERIA = HACKATHON_SCORE_CATEGORIES.map((criterion, inde
 
 type ServiceClient = Awaited<ReturnType<typeof createServiceClient>>;
 type PublishedPrize = HackathonPrize & { finalScore: number; maxScore: number };
+
+// Resolve who is judging: the signed-in user if there is one, otherwise the
+// per-browser judge tied to the `hk_judge_id` cookie (set by middleware on the
+// Final Round screen). This lets multiple unlogged-in people each score with a
+// distinct identity from the admin URL.
+async function resolveJudgeId(
+  supabase: ServiceClient,
+  eventId: string,
+  judgeName?: string | null
+): Promise<string | null> {
+  const session = await getSession();
+  if (session?.userId) return session.userId;
+
+  const token = (await cookies()).get(HACKATHON_JUDGE_COOKIE)?.value ?? null;
+  if (!token) return null;
+  return resolveTokenJudgeId(supabase, eventId, token, judgeName);
+}
 
 async function validateAdmin(adminCode: string) {
   const supabase = await createServiceClient();
@@ -170,17 +190,18 @@ export async function saveCompetitionJudgingScorecard(
   entryId: string,
   adminCode: string,
   scores: { criterionId: string; points: number }[],
-  notes?: string | null
+  notes?: string | null,
+  judgeName?: string | null
 ): Promise<{ success?: true; error?: string }> {
   const auth = await validateAdmin(adminCode);
   if (!auth.valid) return { error: auth.error };
 
-  const session = await getSession();
-  if (!session?.userId) return { error: "Not authenticated" };
-
   const supabase = await createServiceClient();
   const competition = await getCompetition(supabase, competitionId, auth.eventId);
   if (!competition) return { error: "Competition not found" };
+
+  const judgeId = await resolveJudgeId(supabase, competition.event_id, judgeName);
+  if (!judgeId) return { error: "Could not determine judge identity" };
 
   const { data: finalist } = await supabase
     .from("competition_finalist_entries")
@@ -210,7 +231,7 @@ export async function saveCompetitionJudgingScorecard(
         event_id: competition.event_id,
         competition_id: competitionId,
         entry_id: entryId,
-        judge_id: session.userId,
+        judge_id: judgeId,
         notes: notes?.trim() || null,
         submitted_at: now,
         updated_at: now,
